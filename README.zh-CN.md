@@ -4,13 +4,21 @@
 
 [English](README.md) · [版本发布](https://github.com/Boh04/FluoQuant/releases) · [问题反馈](https://github.com/Boh04/FluoQuant/issues)
 
+## 主要功能
+
+- 绘制多个 ROI，分割细胞核并按双标记分类。
+- 在图像和数据表之间双向定位，逐个复核疑似对象。
+- 按区域、图像和动物汇总计数，保留复核记录。
+
+## 软件界面
+
 ![合成荧光图的对象复核界面](assets/review.png)
 
 点击表格中的行可定位细胞核，点击图像里的对象可查看各通道的原始均值。截图使用内置合成数据。
 
 **闭源预览版。** 公开仓库用于发布文档和收集反馈。Windows 程序仍在内部测试，暂未开放下载。
 
-## 第一次使用
+## 快速上手
 
 便携包发布后，从 Releases 下载 Windows x64 ZIP。完整解压至可写目录，双击 **Start.cmd**。已包含运行环境，程序未签名，Windows 实机验证待完成。
 
@@ -32,13 +40,21 @@
 
 A+ 和 B+ 都包含 AB+。关闭标记后，该列的零值没有测量意义。动物汇总按组别和动物编号累加，缺少编号的图像不计入。请确认视野无重复。当前版本不执行组间统计检验。
 
-## 测试范围
+## 文件格式
 
 支持轴序明确的二维 8/16 位无符号 TIFF、OME-TIFF 和常规 PNG、JPEG。Z/T 堆栈及厂商专有格式请先导出单平面。暂未接入 AI 分割。云端仅使用合成图验证，请先用人工计数核对真实样本。
 
-运行 **Check.cmd** 可生成 Check.log。反馈前请隐去个人路径，优先用模拟图复现。项目文件包含图像和样本信息，请勿直接上传未公开数据。
+## 引用示例
+
+Tianhao Wang. *FluoQuant*（2.0 Preview 01）[计算机软件]。[GitHub](https://github.com/Boh04/FluoQuant)
+
+论文方法部分可参考以下写法，请注明实际使用的版本。
+
+> 使用 FluoQuant 2.0 Preview 01（Tianhao Wang，https://github.com/Boh04/FluoQuant ）分割细胞核、复核标记物阳性判定并按感兴趣区域汇总计数。
 
 ## 致谢
+
+同系列的 [FluoPanel](https://github.com/Boh04/FluoPanel) 为 FluoQuant 的多通道对照和同一区域联动查看提供了设计参考。
 
 FluoQuant 的设计与开发从以下科学成像项目中获得了灵感。
 
@@ -56,4 +72,8 @@ FluoQuant 的设计与开发从以下科学成像项目中获得了灵感。
 **Boh** · 创建与维护  
 **ChatGPT (OpenAI)** · AI 辅助开发
 
-配套组图工具 [FluoPanel](https://github.com/Boh04/FluoPanel) · [第三方组件说明](NOTICE.md)
+## 许可与反馈
+
+FluoQuant 为闭源软件。第三方组件遵循各自的许可，详见[组件说明](NOTICE.md)。
+
+运行 **Check.cmd** 可生成 Check.log。反馈前请隐去个人路径，优先用模拟图复现。项目文件包含图像和样本信息，请勿直接上传未公开数据。
