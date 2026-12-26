@@ -38,6 +38,21 @@ Use single-plane 8- or 16-bit unsigned TIFF/OME-TIFF with supported axes, or sta
 
 Run **Check.cmd** for a local smoke test. Review Check.log before sharing. Remove identifying paths and use synthetic examples. Project files include image pixels and sample metadata.
 
+## Acknowledgements
+
+FluoQuant's design and development have been inspired by several outstanding scientific imaging projects.
+
+- [napari](https://napari.org/) — Multidimensional image visualization, layer management, and interactive annotation
+- [ZN Viewer](https://github.com/shenxicao/zn-viewer) — Microscopy image workflows, quantitative analysis, and reproducible reporting
+- [Fiji](https://fiji.sc/) — Image processing and ROI management
+- [CellProfiler](https://cellprofiler.org/) — Modular image analysis pipelines and batch processing
+- [QuPath](https://qupath.github.io/) — Cell object management, classification, and measurement
+- [Cellpose](https://www.cellpose.org/) — Design ideas for deep learning–based cell segmentation
+
+We sincerely thank the developers and contributors of these projects for their contributions to the scientific imaging community. FluoQuant is an independent project and is not affiliated with or endorsed by the projects listed above.
+
+## Credits
+
 **Boh** · Creator & Maintainer  
 **ChatGPT (OpenAI)** · AI-assisted Development
 
