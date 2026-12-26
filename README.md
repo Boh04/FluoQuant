@@ -4,13 +4,21 @@
 <p align="center"><b>2.0 Preview 01 · Windows x64 · Research software in testing</b><br>
 <a href="README.zh-CN.md">简体中文</a> · <a href="https://github.com/Boh04/FluoQuant/releases">Releases</a> · <a href="https://github.com/Boh04/FluoQuant/issues">Report an issue</a></p>
 
+## Key features
+
+- Draw multiple regions, segment nuclei and classify objects by two markers.
+- Select an object in the image or table to review its measurements.
+- Summarize counts by region, image and animal while retaining an edit history.
+
+## Interface
+
 ![Reviewing segmented objects in the synthetic example](assets/review.png)
 
 *The bundled synthetic field. Select a row to locate a nucleus, or click a nucleus to inspect its raw channel means.*
 
 **Closed-source preview.** This public repository hosts documentation and issue tracking. The Windows build is in private testing. No public download is available yet.
 
-## Try the preview
+## Quick start
 
 When the portable ZIP is available under Releases, extract the entire archive to a writable folder. Launch **Start.cmd**. The runtime is included. This build is unsigned. Windows testing is pending.
 
@@ -32,13 +40,21 @@ Each segmented object represents a nuclear region. Marker calls use the mean raw
 
 A+ and B+ each include AB+. Disabled markers have no interpretable count. Animal totals sum fields with a matching group and animal ID. Missing IDs are omitted from animal totals. Ensure fields do not overlap. No inferential statistics are performed.
 
-## Scope and feedback
+## File formats
 
 Use single-plane 8- or 16-bit unsigned TIFF/OME-TIFF with supported axes, or standard PNG/JPEG. Export a single plane first for Z/T stacks or vendor formats. The preview has no AI segmentation. Linux checks used synthetic images only. Validate against manual counts before interpreting experimental results.
 
-Run **Check.cmd** for a local smoke test. Review Check.log before sharing. Remove identifying paths and use synthetic examples. Project files include image pixels and sample metadata.
+## Suggested citation
+
+Tianhao Wang. *FluoQuant* (Version 2.0 Preview 01) [Computer software]. [GitHub](https://github.com/Boh04/FluoQuant)
+
+In your Methods section, report the version you used. For example,
+
+> We used FluoQuant 2.0 Preview 01 (Tianhao Wang, https://github.com/Boh04/FluoQuant) to segment nuclei, review marker classifications and summarize counts by region of interest.
 
 ## Acknowledgements
+
+Our companion project [FluoPanel](https://github.com/Boh04/FluoPanel) inspired the way FluoQuant displays the same region across multiple channels.
 
 FluoQuant's design and development have been inspired by several outstanding scientific imaging projects.
 
@@ -56,4 +72,8 @@ We sincerely thank the developers and contributors of these projects for their c
 **Boh** · Creator & Maintainer  
 **ChatGPT (OpenAI)** · AI-assisted Development
 
-Related project · [FluoPanel](https://github.com/Boh04/FluoPanel) for figure layout. See [component notes](NOTICE.md).
+## License and feedback
+
+FluoQuant is closed source. Third-party components retain their own licenses. See the [component notes](NOTICE.md).
+
+Run **Check.cmd** for a local smoke test. Review Check.log before sharing. Remove identifying paths and use synthetic examples. Project files include image pixels and sample metadata.
