@@ -38,6 +38,21 @@ A+ 和 B+ 都包含 AB+。关闭标记后，该列的零值没有测量意义。
 
 运行 **Check.cmd** 可生成 Check.log。反馈前请隐去个人路径，优先用模拟图复现。项目文件包含图像和样本信息，请勿直接上传未公开数据。
 
+## 致谢
+
+FluoQuant 的设计与开发从以下科学成像项目中获得了灵感。
+
+- [napari](https://napari.org/) — 多维图像显示、图层管理与交互式标注
+- [ZN Viewer](https://github.com/shenxicao/zn-viewer) — 显微图像工作流程、定量分析与可复现的结果报告
+- [Fiji](https://fiji.sc/) — 图像处理与 ROI 管理
+- [CellProfiler](https://cellprofiler.org/) — 模块化图像分析流程与批量处理
+- [QuPath](https://qupath.github.io/) — 细胞对象管理、分类与测量
+- [Cellpose](https://www.cellpose.org/) — 基于深度学习的细胞分割设计
+
+衷心感谢这些项目的开发者和贡献者为科学成像社区所做的工作。FluoQuant 是独立项目，与上述项目没有隶属关系，也未获得其官方背书。
+
+## 署名
+
 **Boh** · 创建与维护  
 **ChatGPT (OpenAI)** · AI 辅助开发
 
