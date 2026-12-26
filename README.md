@@ -8,6 +8,8 @@
 
 *The bundled synthetic field. Select a row to locate a nucleus, or click a nucleus to inspect its raw channel means.*
 
+**Closed-source preview.** This public repository hosts documentation and issue tracking. The Windows build is in private testing. No public download is available yet.
+
 ## Try the preview
 
 When the portable ZIP is available under Releases, extract the entire archive to a writable folder. Launch **Start.cmd**. The runtime is included. This build is unsigned. Windows testing is pending.
