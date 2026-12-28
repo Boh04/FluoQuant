@@ -1,14 +1,37 @@
-<p align="center"><img src="assets/logo.png" width="76" alt="FluoQuant"></p>
+<p align="center"><img src="assets/logo.png" width="72" alt="FluoQuant"></p>
 <h1 align="center">FluoQuant</h1>
-<p align="center">面向神经科学研究的荧光图像定量分析软件<br>2.0 Preview 01 · Windows x64 · 测试版</p>
+<p align="center">对荧光标记的细胞核进行计数，逐核复核分类，并从结果表定位到原图。</p>
+<table align="center">
+<tr>
+<th align="center">Windows 预览版</th>
+<th align="center"><a href="#软件界面">查看示例</a></th>
+</tr>
+<tr>
+<td align="center">2.0 Preview 01 · Windows x64<br>内部测试中 · 暂未开放下载</td>
+<td align="center">模拟荧光图像<br>细胞核分割与标记物复核</td>
+</tr>
+</table>
 
-[English](README.md) · [版本发布](https://github.com/Boh04/FluoQuant/releases) · [问题反馈](https://github.com/Boh04/FluoQuant/issues)
+<p align="center">
+  <a href="README.md">English</a> ·
+  <a href="#快速上手">快速上手</a> ·
+  <a href="https://github.com/Boh04/FluoQuant/releases">版本发布</a> ·
+  <a href="NOTICE.md">组件说明</a> ·
+  <a href="https://github.com/Boh04/FluoQuant/issues">问题反馈</a>
+</p>
+
+[主要功能](#主要功能) · [软件界面](#软件界面) · [如何读结果](#如何读结果) · [文件格式](#文件格式) · [引用示例](#引用示例)
+
+**第一次使用？** 先看[示例界面](#软件界面)。选中表格中的一行，在图像中找到对应的细胞核。对照各通道同一位置的信号，再决定是否修改分类。
+
+> [!IMPORTANT]
+> **解读实验结果前**，请先在自己的图像上对照人工计数，核实分割和分类结果。示例阈值仅用于演示。
 
 ## 主要功能
 
-- 绘制多个 ROI，分割细胞核并按双标记分类。
-- 在图像和数据表之间双向定位，逐个复核疑似对象。
-- 按区域、图像和动物汇总计数，保留复核记录。
+- **分割细胞核。** 绘制互不重叠的感兴趣区域（ROI），在核通道上运行分水岭分割。
+- **复核双标记分类。** 查看同一核区域内两种标记物各自的原始荧光强度均值，在图像和结果表之间双向定位待复核对象。
+- **追溯计数结果。** 按区域、图像和动物汇总计数，同时保留对象坐标、复核记录和每张图像的分析参数。
 
 ## 软件界面
 
@@ -16,11 +39,13 @@
 
 点击表格中的行可定位细胞核，点击图像里的对象可查看各通道的原始均值。截图使用内置合成数据。
 
-**闭源预览版。** 公开仓库用于发布文档和收集反馈。Windows 程序仍在内部测试，暂未开放下载。
-
 ## 快速上手
 
+**Windows x64 便携预览版**
+
 便携包发布后，从 Releases 下载 Windows x64 ZIP。完整解压至可写目录，双击 **Start.cmd**。已包含运行环境，程序未签名，Windows 实机验证待完成。
+
+### 首次分析
 
 1. **Prepare**　使用示例区域，或导入自己的单平面图像并绘制互不重叠的 ROI。独立灰度图需提前配准且尺寸和位深相同。核实通道顺序和像素尺寸。
 2. **Analyze**　指定核通道，可选标记 A 和 B。示例中 C1 用于核分割，C2 和 C3 分别对应 A 和 B。运行分水岭分割前请按实际数据调整阈值。
@@ -38,11 +63,19 @@
 | Review.csv、Pipeline.json | 操作记录和各图像参数 |
 | 标记 PNG、Project.flqproj | 带轮廓的图像和含原始像素的可恢复项目 |
 
-A+ 和 B+ 都包含 AB+。关闭标记后，该列的零值没有测量意义。动物汇总按组别和动物编号累加，缺少编号的图像不计入。请确认视野无重复。当前版本不执行组间统计检验。
+**合并计数时要扣除重复的双阳性核。** A+ 和 B+ 都包含 AB+。例如，A+ 有 30 个核，B+ 有 20 个核，其中 8 个核为双阳性，那么至少一种标记物阳性的核共有 30 + 20 − 8 = 42 个。
+
+关闭标记后，该列的零值没有测量意义。动物汇总按组别和动物编号累加，缺少编号的图像不计入。请确认视野无重复。当前版本不执行组间统计检验。
 
 ## 文件格式
 
-支持轴序明确的二维 8/16 位无符号 TIFF、OME-TIFF 和常规 PNG、JPEG。Z/T 堆栈及厂商专有格式请先导出单平面。暂未接入 AI 分割。云端仅使用合成图验证，请先用人工计数核对真实样本。
+| 输入图像 | 要求 |
+| --- | --- |
+| TIFF、OME-TIFF | 单平面，8 位或 16 位无符号整数，轴顺序须受支持 |
+| PNG、JPEG | 常规图像 |
+| Z 轴堆栈、时间序列、显微镜专有格式 | 先将所需平面导出为支持的格式 |
+
+预览版使用分水岭分割，暂不支持 AI 分割。Linux 环境下仅用模拟图像做过检查。
 
 ## 引用示例
 
@@ -72,8 +105,12 @@ FluoQuant 的设计与开发从以下科学成像项目中获得了灵感。
 **Boh** · 创建与维护  
 **ChatGPT (OpenAI)** · AI 辅助开发
 
+配套组图工具 [FluoPanel](https://github.com/Boh04/FluoPanel) 可用于排版荧光图像并导出可编辑的 PowerPoint 组图。
+
 ## 许可与反馈
 
-FluoQuant 为闭源软件。第三方组件遵循各自的许可，详见[组件说明](NOTICE.md)。
+FluoQuant 为闭源软件，公开仓库用于提供文档和收集反馈。第三方组件遵循各自的许可，详见[组件说明](NOTICE.md)。
+
+请在 [Issues](https://github.com/Boh04/FluoQuant/issues) 中注明软件版本、Windows 版本、输入格式和复现步骤。
 
 运行 **Check.cmd** 可生成 Check.log。反馈前请隐去个人路径，优先用模拟图复现。项目文件包含图像和样本信息，请勿直接上传未公开数据。
